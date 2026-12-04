@@ -3,6 +3,7 @@ import './style.css'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import GUI from 'lil-gui'
+import { EXRLoader } from 'three/addons/loaders/EXRLoader.js'
 
 const loadingScreen = document.querySelector('.loading-screen')
 
@@ -60,8 +61,14 @@ const textureVenus = textureLoader.load(
 const matcapTexture = textureLoader.load("/materials/sun.png")
 matcapTexture.colorSpace = THREE.SRGBColorSpace
 
-//Animation
 
+//Environment
+const exrLoader = new EXRLoader()
+exrLoader.load('/night.exr', (texture) => {
+  texture.mapping = THREE.EquirectangularReflectionMapping
+  scene.environment = texture
+  scene.background = texture
+})
 
 
 //scene
